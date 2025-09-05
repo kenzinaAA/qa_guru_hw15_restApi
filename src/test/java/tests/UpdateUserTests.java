@@ -1,7 +1,6 @@
 package tests;
 
-import models.lombok.UpdateUserBodyLombokModel;
-import models.lombok.UpdateUserResponseLombokModel;
+import models.lombok.UpdateUserLombokModel;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -18,10 +17,10 @@ public class UpdateUserTests extends TestBase{
 
     @Test
     void updateUserTest() {
-        UpdateUserBodyLombokModel updateUser = new UpdateUserBodyLombokModel();
+        UpdateUserLombokModel updateUser = new UpdateUserLombokModel();
         updateUser.setName("Kate");
 
-        UpdateUserResponseLombokModel response = step("Request", () ->
+        UpdateUserLombokModel response = step("Request", () ->
                 given(requestSpec)
                 .body(updateUser)
                 .when()
@@ -29,7 +28,7 @@ public class UpdateUserTests extends TestBase{
                 .then()
                     .spec(responseSpec(200))
                         .extract()
-                        .as(UpdateUserResponseLombokModel.class));
+                        .as(UpdateUserLombokModel.class));
 
         step("Check response", () -> {
             assertEquals(updateUser.getName(), response.getName());

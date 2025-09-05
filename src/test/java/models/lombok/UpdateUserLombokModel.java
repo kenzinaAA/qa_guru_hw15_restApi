@@ -3,6 +3,6 @@ package models.lombok;
 import lombok.Data;
 
 @Data
-public class UpdateUserResponseLombokModel {
+public class UpdateUserLombokModel {
     String name, updatedAt;
 }

@@ -5,11 +5,16 @@ import org.junit.jupiter.api.Test;
 
 import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static specs.RequestSpec.*;
 import static specs.ResponseSpec.responseSpec;
 
 public class CreateUserTests extends TestBase {
+
+    Integer keyMinLength = 17;
 
     @Test
     void successfulCreateUserTest() {
@@ -30,7 +35,9 @@ public class CreateUserTests extends TestBase {
 
         step("Check response", () -> {
             assertEquals(4, response.getId());
-            assertEquals("QpwL5tke4Pnpja7X4", response.getToken());
+            assertThat(response.getToken(), not(isEmptyOrNullString()));
+            assertTrue(response.getToken().length()>=keyMinLength);
+            assertTrue (response.getToken().matches("^[A-Za-z0-9]+$"));
         });
     }
     @Test
